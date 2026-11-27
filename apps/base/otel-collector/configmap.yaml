@@ -27,9 +27,10 @@ data:
         spike_limit_percentage: 20
       batch: {}
     exporters:
-      # Phoenix UI/store. otlphttp appends /v1/traces to the endpoint.
-      otlphttp/phoenix:
-        endpoint: http://phoenix.phoenix.svc.cluster.local:6006
+      # Jaeger UI/store (auth-collector sidecar, same key as Phoenix).
+      # otlphttp appends /v1/traces to the endpoint.
+      otlphttp/jaeger:
+        endpoint: http://jaeger.jaeger.svc.cluster.local:4318
         headers:
           Authorization: "Bearer ${env:PHOENIX_API_KEY}"
       file:
@@ -44,4 +45,4 @@ data:
         traces:
           receivers: [otlp]
           processors: [memory_limiter, batch]
-          exporters: [otlphttp/phoenix, file]
+          exporters: [otlphttp/jaeger, file]

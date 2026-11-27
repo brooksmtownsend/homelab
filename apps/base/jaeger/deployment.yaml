@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jaeger
+spec:
+  # In-memory trace store: traces are lost on restart. No volume, so no
+  # single-writer constraint.
+  replicas: 1
+  template:
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: jaeger
+          image: jaegertracing/jaeger:2.23.0
+          args: ["--config=/etc/jaeger/config.yaml"]
+          ports:
+            - name: ui
+              containerPort: 16686
+          readinessProbe:
+            tcpSocket: {port: ui}
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: {port: ui}
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/jaeger/config.yaml
+              subPath: config.yaml
+              readOnly: true
+        - name: auth-collector
+          image: otel/opentelemetry-collector-contrib:0.165.0
+          args: ["--config=/etc/otelcol/collector.yaml"]
+          env:
+            - name: PHOENIX_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: phoenix-api-key
+                  key: api-key
+          ports:
+            - name: otlp-http
+              containerPort: 4318
+          readinessProbe:
+            tcpSocket: {port: otlp-http}
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: {port: otlp-http}
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/otelcol/collector.yaml
+              subPath: collector.yaml
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: jaeger-config

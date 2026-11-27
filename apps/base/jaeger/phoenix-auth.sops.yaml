@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: phoenix-api-key
+type: Opaque
+stringData:
+    api-key: ENC[AES256_GCM,data:4S4p/pH+zZwpygpCBRjBEFylMZJVDF5opzHJg6O8OD+DkmfXIClu7DrqHU0fPUrb8DEaiv6bUG5FUDyAg8fueTNMlbmzEL44lECMnYoeHPzY0UTORLiqPWrOeu2PNu0KQggkIxWMDZddrquJ8bPuDSxI9qK3xSTHbMJEGWztrZ4hs/Z801+ibx2fWa8Zq9y23fIcCfkywbukO0Pe4YeHT+8GvQYVN0mlnA5WlHbxqv9vCJo0,iv:xwXsWdqJHKI6w2guSrUEYK+l8h0E4hJpN16Ztr+9s9U=,tag:so3XlyEbiidhCkv967RLaA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBqTTY1SUwvaFhMSUdxdWRt
+            TE80UEpUbXd5KzJUWDZIZ0lCa3BRUDJnTFJvCit6ckVlSGl1TXVHeE9vMW15NFpj
+            b0YwS1d4Y2NDa2VZZ0pOK3FUbG04a1EKLS0tIFdrbE1hU1Q5V3FQdXNlNUZmbnkx
+            QkFSTk9kMiszZkgrVStxYlBpYUhPcncKDyFu895Q6TjBj+m/0lf1cSvvXuF2g0WS
+            NCqQdLOmbp9x/yXcHtdNZaC2og8vRuMPTEI6gTbm+okjfXR5z6w4gw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1jweu6sxrzyg8ftj34ymtpscsuw983ghdvg6h7gc8mvt325uxae8q5wdxck
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-11-27T15:47:12Z"
+    mac: ENC[AES256_GCM,data:i75S46+E27qOvn4wpZ5ghQcwDBHCFE26BvokViOmlkPX0CMSUQQeeslxKOHv2/w4y1fXYCm9tNZt4Ii46ChiCn9BB84pZ+WyJYIlqc6i6+8L5Upf+vg/dg/aQ0pZkuGrvh60f/iIeTLE0q51DX0Pxh6GhdC2KdMipw18D2krsKk=,iv:fJEC5iDAdqLaldqR92Ufj+5Iormio/Prc8s51QPXyxo=,tag:Rq1DGeFYJp4Qr9KHeDG2wA==,type:str]
+    version: 3.13.3

@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jaeger
+  # Tailnet-only. Jaeger's UI has no login, so never add the
+  # tailscale.com/funnel annotation.
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: jaeger
+      port:
+        name: ui
+  tls:
+    - hosts: [jaeger]

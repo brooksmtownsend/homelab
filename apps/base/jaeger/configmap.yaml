@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jaeger-config
+data:
+  # Jaeger v2 has no bearer-token extension, so ingest is gated by the
+  # auth-collector sidecar. Jaeger only listens on 127.0.0.1 inside the pod.
+  config.yaml: |
+    extensions:
+      jaeger_storage:
+        backends:
+          memory_main:
+            memory:
+              max_traces: 20000
+      jaeger_query:
+        storage:
+          traces: memory_main
+    receivers:
+      otlp:
+        protocols:
+          grpc:
+            endpoint: 127.0.0.1:4317
+    processors:
+      batch: {}
+    exporters:
+      jaeger_storage_exporter:
+        trace_storage: memory_main
+    service:
+      extensions: [jaeger_storage, jaeger_query]
+      pipelines:
+        traces:
+          receivers: [otlp]
+          processors: [batch]
+          exporters: [jaeger_storage_exporter]
+  # Same bearer-token check as the otel-collector: Authorization: Bearer <phoenix-api-key>.
+  collector.yaml: |
+    extensions:
+      bearertokenauth:
+        token: ${env:PHOENIX_API_KEY}
+    receivers:
+      otlp:
+        protocols:
+          http:
+            endpoint: 0.0.0.0:4318
+            auth:
+              authenticator: bearertokenauth
+    processors:
+      memory_limiter:
+        check_interval: 1s
+        limit_percentage: 80
+        spike_limit_percentage: 20
+      batch: {}
+    exporters:
+      otlp/jaeger:
+        endpoint: 127.0.0.1:4317
+        tls:
+          insecure: true
+    service:
+      telemetry:
+        # Jaeger shares this pod's network namespace; avoid the 8888 metrics port clash.
+        metrics:
+          level: none
+      extensions: [bearertokenauth]
+      pipelines:
+        traces:
+          receivers: [otlp]
+          processors: [memory_limiter, batch]
+          exporters: [otlp/jaeger]
