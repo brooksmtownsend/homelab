@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hermes-gateway
+spec:
+  # One writer for the PVC and one Photon stream per project.
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        runAsGroup: 10000
+        fsGroup: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: seed-config
+          image: busybox:1.37
+          command: [sh, -c, "cp /seed/config.yaml /opt/data/config.yaml"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /opt/data
+            - name: seed
+              mountPath: /seed
+              readOnly: true
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {memory: 64Mi}
+      containers:
+        - name: hermes
+          image: nousresearch/hermes-agent
+          args: [gateway, run]
+          env:
+            - name: A2A_HOST
+              value: "0.0.0.0"
+            - name: A2A_PORT
+              value: "9900"
+            - name: A2A_PUBLIC_URL
+              value: "https://hermes-a2a.hyena-court.ts.net"
+            - name: A2A_AGENT_NAME
+              value: "homelab-hermes"
+          envFrom:
+            - secretRef:
+                name: hermes-secrets
+          ports:
+            - name: a2a
+              containerPort: 9900
+          readinessProbe:
+            tcpSocket: {port: a2a}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: a2a}
+            initialDelaySeconds: 60
+            periodSeconds: 30
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {memory: 2Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /opt/data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: hermes-data
+        - name: seed
+          configMap:
+            name: hermes-config
+        - name: tmp
+          emptyDir: {}

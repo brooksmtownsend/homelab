@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hermes-gateway
+spec:
+  type: ClusterIP
+  # Pods get FOO_PORT-style env vars from Service links; they are not needed.
+  ports:
+    - name: a2a
+      port: 9900
+      targetPort: a2a

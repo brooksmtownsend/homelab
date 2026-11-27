@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hermes-config
+data:
+  # Seeded into /opt/data/config.yaml by the initContainer on every start, so
+  # this file is the source of truth. Edit here, not on the PVC.
+  config.yaml: |
+    model:
+      default: "anthropic/claude-haiku-5.5"
+    gateway:
+      platforms:
+        photon:
+          enabled: true
+        a2a:
+          enabled: true
+          extra:
+            port: 9900
+    # Inbound A2A tasks run with this toolset, not the full CLI set.
+    # No terminal or file tools for remote peers.
+    platform_toolsets:
+      a2a: [web, memory, session_search, todo]
