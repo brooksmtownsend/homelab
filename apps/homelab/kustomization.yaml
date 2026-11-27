@@ -4,5 +4,4 @@ resources:
   - ../base/jaeger
   - ../base/mosquitto
   - ../base/otel-collector
-  - ../base/phoenix
   - ../base/soil-monitor
