@@ -30,6 +30,8 @@ data:
       # Phoenix UI/store. otlphttp appends /v1/traces to the endpoint.
       otlphttp/phoenix:
         endpoint: http://phoenix.phoenix.svc.cluster.local:6006
+        headers:
+          Authorization: "Bearer ${env:PHOENIX_API_KEY}"
       file:
         # Prompts/responses are stored here unless OpenRouter's Privacy Mode is on.
         path: /data/traces.jsonl

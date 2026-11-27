@@ -27,6 +27,11 @@ spec:
                 secretKeyRef:
                   name: otel-auth
                   key: token
+            - name: PHOENIX_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: phoenix-api-key
+                  key: api-key
           ports:
             - name: otlp-http
               containerPort: 4318
