@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: otel-auth
+type: Opaque
+stringData:
+    token: ENC[AES256_GCM,data:fqdK4JvKFtEgjdJOUYg5T+xQasf1V4xxueH4wIcriBN12y7GwRm1IIYRBAQOerj3lxPBnXx83VBncsvsco+jVA==,iv:JnqQyN2qE8XXdgoUKNGDZ72nAkB2MntlhtNGUx4ReBg=,tag:b59gli14/6nadwMjxTiacQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBNRjUycG9Dc1U2QzljVDRS
+            aldGeC85WEIvbXpURlpKQWwrSyt5TnpnMkYwClErSVhNR0hDRjFJcjZJTUJJYjJQ
+            ZVYxSmF6Z2E4MDFWVm5XMkFFUEplU0EKLS0tIHc3cU43dkhFRFdJYVJ3cmo5blFC
+            MUdjQzVnUGdlMGpIL0FETWFtS0ZMOW8K/Z0aNExUCgYK1aM1KgKQfFJDsF2ilmao
+            olLaxXfhSpkVHbSoBnMEZRSRv71FcxnhCCkdp35rTIFEUn6Ri7HaoA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1jweu6sxrzyg8ftj34ymtpscsuw983ghdvg6h7gc8mvt325uxae8q5wdxck
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-11-27T13:39:57Z"
+    mac: ENC[AES256_GCM,data:xyMDNyCwC5IakGSUAulVSSEoglc+yhPt5jDKjt3k0irypQ46xjkgQ8AkcUqjYRgsI7yfd85mKNiayWjxf8JFlgdgVAhcxYmi+ar9zkf0eVOb46j59sYKkU1Te0BhwCYg3hSRp8gALacnzIk/K5H5etaeGr3l1qvT3q4LMhGbP2Q=,iv:kAgepGtBRp3dQ2yQ0iKXl/U7Ffu6rjIYLng8nTSzaDk=,tag:NIx8V7xGX4L6fUMZrULz/w==,type:str]
+    version: 3.13.3
