@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: phoenix-data
+spec:
+  # SQLite: single writer, block storage only.
+  accessModes: [ReadWriteOncePod]
+  resources:
+    requests:
+      storage: 5Gi

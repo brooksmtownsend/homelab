@@ -27,6 +27,9 @@ data:
         spike_limit_percentage: 20
       batch: {}
     exporters:
+      # Phoenix UI/store. otlphttp appends /v1/traces to the endpoint.
+      otlphttp/phoenix:
+        endpoint: http://phoenix.phoenix.svc.cluster.local:6006
       file:
         # Prompts/responses are stored here unless OpenRouter's Privacy Mode is on.
         path: /data/traces.jsonl
@@ -39,4 +42,4 @@ data:
         traces:
           receivers: [otlp]
           processors: [memory_limiter, batch]
-          exporters: [file]
+          exporters: [otlphttp/phoenix, file]

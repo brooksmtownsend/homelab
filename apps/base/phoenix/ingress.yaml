@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: phoenix
+  # Tailnet-only. Never add the tailscale.com/funnel annotation: Phoenix has no
+  # login by default, and this UI shows prompts and completions.
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: phoenix
+      port:
+        name: http
+  tls:
+    - hosts: [phoenix]
