@@ -8,6 +8,7 @@ resources:
   - hermes-secrets.sops.yaml
   - deployment.yaml
   - service.yaml
+  - mac-egress.yaml
   - ingress.yaml
 labels:
   - pairs:

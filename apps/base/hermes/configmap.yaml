@@ -16,7 +16,15 @@ data:
           enabled: true
           extra:
             port: 9900
-    # Inbound A2A tasks run with this toolset, not the full CLI set.
-    # No terminal or file tools for remote peers.
+    # Outbound peer: the Mac's Hermes (A2A server). Token is substituted at
+    # startup from the hermes-secrets Secret (see deployment seed-config).
+    a2a_agents:
+      mac:
+        url: "http://brooks-mac-egress.hermes.svc.cluster.local:9900"
+        auth: { type: bearer, token: "__A2A_MAC_TOKEN__" }
+        timeout: 300
+    # Toolsets per platform. iMessage (Photon) turns get a2a so the agent can
+    # call the Mac. Inbound A2A tasks get no terminal or file tools.
     platform_toolsets:
+      photon: [a2a, clarify, memory, session_search, skills, todo, web]
       a2a: [web, memory, session_search, todo]
