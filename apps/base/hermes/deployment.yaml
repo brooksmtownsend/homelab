@@ -22,7 +22,7 @@ spec:
         # uid 10000 for the rest of the pod.
         - name: fix-run-perms
           image: busybox:1.37
-          command: [sh, -c, "chown 10000:10000 /run && chmod 0755 /run"]
+          command: [sh, -c, "chmod 0755 /run && chown 10000:10000 /run"]
           securityContext:
             runAsUser: 0
             runAsNonRoot: false
