@@ -7,9 +7,6 @@ resources:
   - configmap.yaml
   - hermes-secrets.sops.yaml
   - deployment.yaml
-  - service.yaml
-  - mac-egress.yaml
-  - ingress.yaml
 labels:
   - pairs:
       app.kubernetes.io/name: hermes-gateway

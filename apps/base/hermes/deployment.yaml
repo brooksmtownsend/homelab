@@ -39,16 +39,7 @@ spec:
             limits: {memory: 64Mi}
         - name: seed-config
           image: busybox:1.37
-          command:
-            - sh
-            - -c
-            - 'sed "s|__A2A_MAC_TOKEN__|$A2A_MAC_TOKEN|" /seed/config.yaml > /opt/data/config.yaml'
-          env:
-            - name: A2A_MAC_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: hermes-secrets
-                  key: A2A_MAC_TOKEN
+          command: [sh, -c, "cp /seed/config.yaml /opt/data/config.yaml"]
           securityContext:
             runAsNonRoot: true
             runAsUser: 10000
@@ -70,28 +61,11 @@ spec:
         - name: hermes
           image: nousresearch/hermes-agent
           args: [gateway, run]
-          env:
-            - name: A2A_HOST
-              value: "0.0.0.0"
-            - name: A2A_PORT
-              value: "9900"
-            - name: A2A_PUBLIC_URL
-              value: "https://hermes-a2a.hyena-court.ts.net"
-            - name: A2A_AGENT_NAME
-              value: "homelab-hermes"
+          # No A2A listener anymore, so there is no port to probe. No Service or
+          # Ingress fronts this pod.
           envFrom:
             - secretRef:
                 name: hermes-secrets
-          ports:
-            - name: a2a
-              containerPort: 9900
-          readinessProbe:
-            tcpSocket: {port: a2a}
-            periodSeconds: 10
-          livenessProbe:
-            tcpSocket: {port: a2a}
-            initialDelaySeconds: 60
-            periodSeconds: 30
           resources:
             requests: {cpu: 100m, memory: 512Mi}
             limits: {memory: 2Gi}
