@@ -26,5 +26,5 @@ data:
     # Toolsets per platform. iMessage (Photon) turns get a2a so the agent can
     # call the Mac. Inbound A2A tasks get no terminal or file tools.
     platform_toolsets:
-      photon: [a2a, clarify, memory, session_search, skills, todo, web]
+      photon: [a2a, browser, clarify, code_execution, cronjob, delegation, file, image_gen, memory, session_search, skills, terminal, todo, tts, vision, web, x_search]
       a2a: [web, memory, session_search, todo]
