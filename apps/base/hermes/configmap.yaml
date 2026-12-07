@@ -17,6 +17,9 @@ data:
     # isolation boundary instead. Same flags Hermes uses for its Docker case.
     browser:
       chromium_args: ["--no-sandbox", "--disable-dev-shm-usage"]
+      # The logged-in Chromium in the chromium container of this pod. Loopback
+      # only: the pod network namespace is shared, nothing else reaches it.
+      cdp_url: "http://127.0.0.1:9222"
     # Toolsets for iMessage (Photon) turns. No A2A: the gateway does not talk
     # to peers, so it has no tailnet reach and no peer tokens.
     platform_toolsets:

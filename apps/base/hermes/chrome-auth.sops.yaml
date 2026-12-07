@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: chrome-auth
+stringData:
+    CUSTOM_USER: ENC[AES256_GCM,data:dOWjZmVS,iv:XHkatrrUsSz/yGVtEavGIxggJ5dvLsCiDPesPkToLIY=,tag:xSlO2ICHyKBaVWbAoHsRxw==,type:str]
+    PASSWORD: ENC[AES256_GCM,data:TXaq2YqPyMhtgGwHI3E6iO1fwHzRDRmVkRXZBz9R9Os=,iv:w1Byf62sU7Tzv3mkzuzUvqp9IqMQV3AEoikW5ZN+eog=,tag:QdrKqKnTVb69nLgb5ct5dA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBjM1pmd09ENFhFM1dWd1o3
+            MnZ4M09yRm1xM05Hb3BEMDZWTlhzc1BZSkJZCkZGaCtrVW5Mekd4VWZ5b1JlbS9B
+            WnAxWTArMi8zWHFRcnUrS3ZQK0U3bzAKLS0tIG5nZTNwQkFxZHR5cWpHeVduOXNj
+            eGdpY3BDZjc4UnBJL3dhV1duVUd3c2cKk8SI+J2qqVeZqvwDeSjqg2Jf5/b2SfC+
+            c8Nb90IGc2yfmEMLWJ/faWh5WnuDxp1MKDBuWE2cbu7vDS+9nh6xPg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1jweu6sxrzyg8ftj34ymtpscsuw983ghdvg6h7gc8mvt325uxae8q5wdxck
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-07T23:12:38Z"
+    mac: ENC[AES256_GCM,data:kKkWkIqf7as/lJ/u7JoLLQZYR0jWU6CnHBCDz/bIUtTZuu4wXc+45wx2aarOTiFe4vBByn8aVYFiZmVjKnI9csRlaClZCntjAaftU8Ns0MyoXCkL44lgOFtOpvkduvfK71il5AsVsa7WbbY4dsWAgQSNoVxr2KihZPc2RjyoPms=,iv:drMod9HSZtUuOzP6fSZx3+snq5ZFNZ2MsRWqfCE3H2Q=,tag:4Xn9f2r+PHMhq6zdCrI7Cw==,type:str]
+    version: 3.13.3

@@ -7,6 +7,9 @@ resources:
   - configmap.yaml
   - hermes-secrets.sops.yaml
   - deployment.yaml
+  - chrome-service.yaml
+  - chrome-ingress.yaml
+  - chrome-auth.sops.yaml
 labels:
   - pairs:
       app.kubernetes.io/name: hermes-gateway
@@ -14,3 +17,6 @@ labels:
 images:
   - name: nousresearch/hermes-agent
     newTag: v0.23.4
+  - name: lscr.io/linuxserver/chromium
+    # Pinned build tag. Bump deliberately; the profile lives on the PVC.
+    newTag: 227704bc-ls67

@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: chrome
+  # Tailnet-only. Anyone who reaches this desktop can use the logged-in browser,
+  # and the container has passwordless sudo. Never add the
+  # tailscale.com/funnel annotation.
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: chrome
+      port:
+        name: web
+  tls:
+    - hosts: [chrome]

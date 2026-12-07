@@ -83,10 +83,65 @@ spec:
               mountPath: /tmp
             - name: run
               mountPath: /run
+        # Chromium serves the logged-in browser that Hermes drives over CDP.
+        # It shares the pod's network namespace, so Hermes reaches it on
+        # 127.0.0.1:9222 and nothing else on the cluster network can. The profile
+        # PVC, the auth Secret, and the desktop port are mounted or exposed only
+        # for this container.
+        - name: chromium
+          image: lscr.io/linuxserver/chromium
+          env:
+            - name: PUID
+              value: "10000"
+            - name: PGID
+              value: "10000"
+            - name: TZ
+              value: America/New_York
+            # Chromium binds DevTools to 127.0.0.1 by default; the flag only
+            # sets the port. Do not add --remote-debugging-address: Chrome
+            # ignores it for a non-headless launch.
+            - name: CHROME_CLI
+              value: "--remote-debugging-port=9222"
+          envFrom:
+            - secretRef:
+                name: chrome-auth
+          ports:
+            - name: web
+              containerPort: 3000
+          readinessProbe:
+            tcpSocket: {port: web}
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: {port: web}
+            initialDelaySeconds: 60
+            periodSeconds: 30
+          resources:
+            requests: {cpu: 250m, memory: 1Gi}
+            limits: {memory: 3Gi}
+          securityContext:
+            # s6 needs root to prepare /config and the desktop, then drops to
+            # uid 10000. Only the capabilities that init uses are added back.
+            runAsUser: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+              add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID]
+          volumeMounts:
+            - name: chrome-profile
+              mountPath: /config
+            - name: chrome-dshm
+              mountPath: /dev/shm
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: hermes-data
+        - name: chrome-profile
+          persistentVolumeClaim:
+            claimName: chrome-profile
+        - name: chrome-dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi
         - name: seed
           configMap:
             name: hermes-config

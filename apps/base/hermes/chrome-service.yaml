@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: chrome
+spec:
+  # Only the desktop web UI is published here, and the Ingress is the only
+  # route to it. CDP (9222) is deliberately absent: it stays on loopback.
+  type: ClusterIP
+  ports:
+    - name: web
+      port: 3000
+      targetPort: web

@@ -9,3 +9,14 @@ spec:
   resources:
     requests:
       storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: chrome-profile
+spec:
+  # Chromium profile with cookies and logins. Single writer, like hermes-data.
+  accessModes: [ReadWriteOncePod]
+  resources:
+    requests:
+      storage: 10Gi
