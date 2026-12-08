@@ -17,6 +17,26 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       initContainers:
+        # The data volume's root is created root:root 0777 by local-path. The
+        # Hermes control path refuses to run unless it is owned by uid 10000, so
+        # chmod then chown it as root before the gateway starts. Idempotent.
+        - name: fix-data-perms
+          image: busybox:1.37
+          command: [sh, -c, "chmod 0755 /opt/data && chown 10000:10000 /opt/data"]
+          securityContext:
+            runAsUser: 0
+            runAsNonRoot: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+              add: [CHOWN]
+          volumeMounts:
+            - name: data
+              mountPath: /opt/data
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {memory: 64Mi}
         # s6-overlay refuses to start unless /run is owned by the runtime user
         # (uid 10000). Chown the emptyDir as root once, then the image runs as
         # uid 10000 for the rest of the pod.
