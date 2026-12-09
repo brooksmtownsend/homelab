@@ -22,7 +22,9 @@ spec:
         # chmod then chown it as root before the gateway starts. Idempotent.
         - name: fix-data-perms
           image: busybox:1.37
-          command: [sh, -c, "chmod 0755 /opt/data && chown 10000:10000 /opt/data"]
+          # Only chmod while root still owns it: once chowned to 10000, root
+          # lacks CAP_FOWNER (dropped) and chmod fails with EPERM.
+          command: [sh, -c, "[ \"$(stat -c %u /opt/data)\" = 10000 ] || { chmod 0755 /opt/data && chown 10000:10000 /opt/data; }"]
           securityContext:
             runAsUser: 0
             runAsNonRoot: false
