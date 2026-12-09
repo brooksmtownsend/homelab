@@ -16,7 +16,7 @@ labels:
     includeSelectors: true
 images:
   - name: nousresearch/hermes-agent
-    newTag: v0.23.4
+    newTag: v1.0.0
   - name: lscr.io/linuxserver/chromium
     # Pinned build tag. Bump deliberately; the profile lives on the PVC.
     newTag: 227704bc-ls67
