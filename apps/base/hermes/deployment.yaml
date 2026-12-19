@@ -3,8 +3,9 @@ kind: Deployment
 metadata:
   name: hermes-gateway
 spec:
-  # One writer for the PVC and one Photon stream per project.
-  replicas: 1
+  # Paused: scaled to 0 while keeping PVCs bound. When active, max 1 replica
+  # (one writer for the PVC and one Photon stream per project).
+  replicas: 0
   strategy:
     type: Recreate
   template:
